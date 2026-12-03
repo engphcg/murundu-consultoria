@@ -333,6 +333,15 @@ h3 { margin-bottom: 0.8rem; font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight:
 .contact-note { margin-top: 1.5rem; color: color-mix(in srgb, var(--on-dark) 78%, transparent); font-size: 0.95rem; }
 .contact-note a { color: var(--on-dark); text-underline-offset: 0.25rem; }
 
+/* PÁGINAS DE SERVIÇO — uma página por serviço, com o mesmo sistema da inicial.
+   O topo delas não tem a faixa de números, então fecha com o próprio respiro. */
+.hero-page { padding-bottom: clamp(3rem, 6vw, 5.5rem); }
+.breadcrumb { flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; color: var(--muted); font-size: 0.88rem; }
+.breadcrumb a { text-underline-offset: 0.25rem; }
+.service-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; margin-top: 1.1rem; }
+.related { margin: 2.5rem 0 0; color: var(--muted); }
+.related a { color: var(--heading); font-weight: 620; text-underline-offset: 0.25rem; }
+
 .site-footer { padding-block: clamp(2.5rem, 5vw, 4rem) 1.5rem; background: var(--footer); color: var(--on-dark); }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 5rem); }
 .footer-grid p { margin: 0; font-size: 0.95rem; opacity: 0.85; }

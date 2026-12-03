@@ -40,6 +40,21 @@ A arte original traz o descritor **"ANÁLISES AMBIENTAIS"** (os originais seguem
 
 `python assets/gerar_og.py` regenera a imagem de compartilhamento com a marca.
 
+## Uma página por serviço
+
+Além da inicial, cada serviço que o cliente procura pelo nome tem página própria, numa pasta com `index.html` (endereço limpo, `https://murundu.eng.br/<pasta>/`):
+
+| pasta | assunto |
+|---|---|
+| `licenciamento-ambiental/` | licenciamento em Mato Grosso do Sul |
+| `pgrs/` | PGRS e PGRSS |
+| `pericia-ambiental/` | perícia e assistência técnica judicial |
+| `parecer-tecnico-ambiental/` | parecer e laudo técnico |
+
+Cada página usa o mesmo sistema visual da inicial (`../assets/styles.css`) e traz título, descrição, `canonical`, dados estruturados (`Service`, `BreadcrumbList`, `FAQPage`) e links para as demais. Número de lei citado no texto foi conferido na fonte oficial antes de entrar; norma não conferida não se cita.
+
+Para criar outra: copie uma pasta, troque o conteúdo e o `canonical`, e inclua o endereço no `sitemap.xml`. O verificador descobre a pasta sozinho e reprova se o `canonical` ou o sitemap não acompanharem.
+
 ## Ver localmente
 
 Na raiz deste repositório, execute:
@@ -58,7 +73,7 @@ Também é possível abrir `index.html` diretamente, mas o servidor local reprod
 python verificar.py
 ```
 
-O verificador bloqueia a publicação se houver marcadores de conteúdo, URLs externas não autorizadas, imagens sem texto alternativo, quantidade incorreta de títulos principais ou `CNAME` inválido. Com os dados reais preenchidos, a execução deve terminar com zero falhas.
+O verificador percorre a inicial, a `404.html` e toda página de serviço, e bloqueia a publicação se houver marcadores de conteúdo, URLs externas não autorizadas, imagens sem texto alternativo, quantidade incorreta de títulos principais, `CNAME` inválido, `canonical` que não é o endereço da própria página, `sitemap.xml` diferente do conjunto de páginas, ou dúvida cujo texto nos dados estruturados (`FAQPage`) difere do texto visível. Com os dados reais preenchidos, a execução deve terminar com zero falhas.
 
 Os testes comportamentais do verificador podem ser executados com:
 
@@ -77,7 +92,7 @@ npm install playwright
 node scripts/medir_titulos.js        # exit 1 se achar qualquer defeito
 ```
 
-Ele percorre 10 larguras (320 a 1920 px) nos temas claro e escuro e reprova:
+Ele percorre todas as páginas em 10 larguras (320 a 1920 px), nos temas claro e escuro, e reprova:
 palavra de título **partida entre linhas**, título com **`hyphens: auto`**,
 título mais largo que a própria caixa e rolagem horizontal da página.
 
